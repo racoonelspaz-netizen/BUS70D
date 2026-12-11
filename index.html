@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>70D번 시간표</title>
+<meta name="theme-color" content="#0f5e57">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f8f6,#0b1f1c);--card:light-dark(#fff,#12302b);--ink:light-dark(#173b36,#e4f3ef);--sub:light-dark(#4d7f77,#8fbdb4);--em:#13806f;--deep:light-dark(#0f5e57,#0a4a44);--chip:light-dark(#eef6f4,#1a3d37);--line:light-dark(#d6e9e4,#22463f);--hero:light-dark(#e3f3ef,#0f2a26);--hi:#ffd84d;--hiInk:#1f1a00;--hiTx:#ffe58a;--hot:#ff6b5b;--hotTx:#ffb4aa}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-feature-settings:"tnum";overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:14px 14px 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.top{background:var(--deep);color:#fff;border-radius:20px;padding:18px 20px 20px}
+.top h1{font-size:20px;font-weight:800;opacity:.85;display:flex;justify-content:space-between}
+.top h1 span{font-weight:600}
+.nx{margin-top:4px}
+.nx b{display:block;font-size:clamp(56px,19vw,76px);font-weight:900;line-height:1.05;letter-spacing:-1px}
+.cd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.cd i{font-style:normal;white-space:nowrap;font-size:22px;font-weight:900;background:var(--hi);color:var(--hiInk);border-radius:999px;padding:5px 16px}
+.then{font-size:16px;font-weight:600;opacity:.9;white-space:nowrap}
+.cd i.hot{background:var(--hot);color:#fff}
+.far{margin-top:14px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px 10px}
+.fl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;opacity:.85}
+.fl b{color:var(--hiTx);font-weight:800}
+.ax{position:relative;height:28px;margin:10px 6px 0;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)) center/100% 2px no-repeat}
+.ax i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff}
+.ax i.f{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--hi);box-shadow:0 0 0 4px rgba(255,216,77,.25)}
+.ax b{position:absolute;top:50%;width:2px;height:10px;margin-top:-5px;background:rgba(255,255,255,.35)}
+.axl{position:relative;height:18px;margin:4px 6px 0;font-size:12px;font-weight:700;opacity:.7}
+.axl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axl span:first-child{transform:none}.axl span:last-child{transform:translateX(-100%)}
+.gg{margin-top:16px;display:grid;gap:9px}
+.gr{display:grid;grid-template-columns:52px minmax(0,1fr) 48px;align-items:center;gap:10px}
+.gr>b{font-size:17px;font-weight:800}
+.gr>em{font-style:normal;font-size:15px;font-weight:800;text-align:right;white-space:nowrap}
+.tk{position:relative;height:14px;border-radius:7px;background:rgba(255,255,255,.14) linear-gradient(90deg,transparent calc(25% - 1px),rgba(255,255,255,.25) 0 25%,transparent 0 calc(50% - 1px),rgba(255,255,255,.25) 0 50%,transparent 0 calc(75% - 1px),rgba(255,255,255,.25) 0 75%,transparent 0);overflow:hidden}
+.tk i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:rgba(255,255,255,.6);transition:width .6s}
+.gr.f .tk i{background:var(--hi)}.gr.f.hot .tk i{background:var(--hot)}
+.gr.f>b,.gr.f>em{color:var(--hiTx)}.gr.f.hot>b,.gr.f.hot>em{color:var(--hotTx)}
+.gr.o{opacity:.8}
+.sc{font-size:12px;font-weight:700;opacity:.7;height:14px}
+.sc div{position:relative;height:14px}
+.sc span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.sc span:first-child{transform:none}.sc span:last-child{transform:translateX(-100%)}
+.warn{margin-top:14px;font-size:15px;font-weight:700;background:#fff;color:#0f5e57;border-radius:12px;padding:9px 12px;line-height:1.4}
+</style>
+<section class="top">
+<h1><span id="ttl">70D번 · 다음 차</span><span id="clk"></span></h1>
+<div class="nx"><b id="nt">--:--</b></div>
+<div class="cd"><i id="nm"></i><span class="then" id="th"></span></div>
+<div class="gg" id="gg"></div>
+<p class="warn" id="wd" hidden></p>
+</section>
+
+<style>
+.lb{display:flex;align-items:baseline;gap:10px;margin:22px 4px 10px}
+.lb b{font-size:20px;font-weight:900;color:var(--deep)}
+:root[data-theme=dark] .lb b{color:#7fd6c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lb b{color:#7fd6c4}}
+.lb span{font-size:14px;font-weight:600;color:var(--sub)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:4px 12px}
+.card.hero{background:var(--hero);border:2px solid var(--em)}
+.r{display:flex;align-items:center;gap:10px;min-height:54px;padding:7px 0;border-bottom:1px solid var(--line)}
+.r:last-child{border-bottom:none}
+.h{width:46px;flex:none;font-size:22px;font-weight:900;color:var(--sub)}
+.h.cur{color:var(--em)}
+.cs{flex:1;display:grid;gap:5px}
+.s5{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:8px}
+.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c{height:40px;border-radius:9px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700}
+.hero .c{height:44px;font-size:18px;background:var(--card);border:1.5px solid var(--line);color:var(--sub)}
+.hero .c.p{background:var(--em);border-color:var(--em);color:#fff;font-weight:800}
+.c.x{background:none!important;border:none!important}
+.c.past{opacity:.28}
+.c.next,.hero .c.next{background:var(--hi);color:var(--hiInk);border-color:#e3b800;font-weight:900;box-shadow:0 0 0 2px #e3b800}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two .h{width:38px;font-size:19px}
+.two .c{font-size:17px;height:36px}
+.cs{gap:6px}
+.ft{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--em);border-radius:16px;overflow:hidden;background:var(--card)}
+.ft div{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 2px;border-left:1px solid var(--line);text-align:center}
+.ft div:first-child{border-left:none}
+.ft .k{background:var(--em);color:#fff;border-left:none}
+.ft .k+div{border-left:none}
+.ft span{font-size:13px;font-weight:600;opacity:.8}
+.ft b{font-size:clamp(16px,5vw,19px);font-weight:900;white-space:nowrap}
+.ft span{white-space:nowrap}
+.note{margin-top:10px;font-size:13px;color:var(--sub);text-align:center}
+.two .card{padding:4px 10px}
+.two .r{gap:6px}
+.two .h{width:30px;font-size:17px}
+.two .c{font-size:16px;height:34px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:18px 0 0;background:var(--chip);border-radius:14px;padding:5px}
+.tabs button{font:inherit;font-size:16px;font-weight:800;min-height:44px;border:0;border-radius:10px;background:none;color:var(--sub);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--em);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--hi)}
+.today{font-size:12px;font-weight:700;margin-left:6px;opacity:.85}
+</style>
+<div class="tabs" role="group" aria-label="시간표 선택"><button id="bw" aria-pressed="true">평일</button><button id="be" aria-pressed="false">주말 · 공휴일</button></div>
+<div id="tt"></div>
+<div class="ft" id="ft"></div>
+<p class="note">정류장 게시 시간표 기준 · 공휴일(대체공휴일 포함)은 주말 시간표 적용 · 실제 도착은 교통 상황에 따라 다를 수 있습니다.</p>
+</main>
+
+<script>
+{
+const S={
+wd:{6:"00 30 38 46 53",7:"00 07 14 21 28 35 42 49 56",8:"04 12 20 30 55",9:"20 45",10:"20 50",11:"20",12:"00 40",13:"20 50",14:"20 50",15:"15 40",16:"05 30 55",17:"15 35 55",18:"15 40",19:"05 30 55",20:"20 45",21:"10 35",22:"00"},
+we:{6:"00 20 45",7:"10 35",8:"00 25 50",9:"15 40",10:"10 40",11:"10 50",12:"30",13:"10 40",14:"05 30 55",15:"20 45",16:"10 35",17:"00 25 50",18:"15 40",19:"05 30",20:"00 30",21:"00 30",22:"00"}};
+/* 관공서 공휴일(대체공휴일 포함) — 2027년 월력요항 기준 */
+const HOL=new Set(["2026-12-25","2027-01-01","2027-02-06","2027-02-07","2027-02-08","2027-02-09","2027-03-01","2027-05-01","2027-05-03","2027-05-05","2027-05-13","2027-06-06","2027-07-17","2027-07-19","2027-08-15","2027-08-16","2027-09-14","2027-09-15","2027-09-16","2027-10-03","2027-10-04","2027-10-09","2027-10-11","2027-12-25","2027-12-27"]);
+const p2=n=>String(n).padStart(2,"0"),fmt=t=>p2(Math.floor(t/60))+":"+p2(t%60);
+const key=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const kind=d=>(d.getDay()%6===0||HOL.has(key(d)))?"we":"wd";
+const list=D=>{const T=[];for(const h in D)for(const m of D[h].split(" "))T.push(+h*60+ +m);return T};
+const DN="일월화수목금토";
+const gap=g=>g<=0?"곧 출발":g<60?g+"분 후":Math.floor(g/60)+"시간 "+(g%60?g%60+"분 ":"")+"후";
+const $=id=>document.getElementById(id);
+let view=null,manual=false;
+function row(D,h,n,next,now,pk){const ms=(D[h]||"").split(" ").filter(Boolean);let c=ms.map(m=>{const t=h*60+ +m;let k="c";if(pk&&t>=390&&t<=510)k+=" p";if(t<now)k+=" past";if(t===next)k+=" next";return`<span class="${k}">${m}</span>`}).join("");for(let i=ms.length;i<n;i++)c+='<span class="c x"></span>';return`<div class="r"><b class="h${Math.floor(now/60)==h?" cur":""}">${p2(h)}</b><div class="cs s${n}">${c}</div></div>`}
+const rg=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+function upcoming(d){for(let k=0;k<8;k++){const x=new Date(d);x.setDate(d.getDate()+k);const L=list(S[kind(x)]),now=k?-1:d.getHours()*60+d.getMinutes(),i=L.findIndex(t=>t>=now);if(i>=0)return{k,x,t:L[i],L,i}}}
+function draw(){
+const d=new Date(),now=d.getHours()*60+d.getMinutes(),tk=kind(d);
+if(!manual)view=tk;
+$("clk").textContent="지금 "+fmt(now);
+$("ttl").textContent="70D번 · "+(tk==="we"?(HOL.has(key(d))?"공휴일":"주말"):"평일");
+const u=upcoming(d),mins=u.k*1440+u.t-now,dl=u.k===0?"":(u.k===1?"내일":DN[u.x.getDay()]+"요일");
+$("nt").textContent=fmt(u.t);$("nm").textContent=mins>=1440?dl+" 첫차":gap(mins);
+const f=u.L.slice(u.i+1,u.i+3).map(fmt);
+$("nm").className=mins<=3?"hot":"";
+const ups=u.L.slice(u.i,u.i+3).map(t=>u.k*1440+t-now);
+const showG=mins<=180;
+$("th").textContent=showG?(ups.length<2?"오늘 막차":""):(mins>=1440?"":"첫차까지");
+const h0=Math.floor(u.t/60)*60,win=u.L.filter(t=>t>=h0&&t<h0+120),pct=t=>(t-h0)/120*100;
+const far=`<div class="far"><div class="fl"><span>${u.k===0?"오늘":dl} 첫 운행 시간대</span><b>${p2(h0/60)}~${p2(h0/60+2)}시 ${win.length}대</b></div><div class="ax">${[25,50,75].map(p=>`<b style="left:${p}%"></b>`).join("")}${win.map((t,j)=>`<i class="${t===u.t?"f":""}" style="left:${pct(t)}%"></i>`).join("")}</div><div class="axl">${[0,30,60,90,120].map(m=>`<span style="left:${m/1.2}%">${fmt(h0+m)}</span>`).join("")}</div></div>`;
+$("gg").innerHTML=!showG?far:'<div class="gr sc"><i></i><div><span style="left:0">지금</span><span style="left:25%">15</span><span style="left:50%">30</span><span style="left:75%">45</span><span style="left:100%">60분</span></div><i></i></div>'+ups.map((g,j)=>`<div class="gr${j?"":" f"}${!j&&g<=3?" hot":""}${g>60?" o":""}"><b>${fmt(u.L[u.i+j])}</b><div class="tk"><i style="width:${Math.max(3,Math.min(100,g/60*100))}%"></i></div><em>${g}분</em></div>`).join("");
+$("wd").hidden=true;
+const live=view===tk,nx=live&&u.k===0?u.t:-1,nw=live?now:-1,D=S[view];
+$("bw").setAttribute("aria-pressed",view==="wd");$("be").setAttribute("aria-pressed",view==="we");
+$("bw").innerHTML="평일"+(tk==="wd"?'<span class="today">오늘</span>':"");
+$("be").innerHTML="주말 · 공휴일"+(tk==="we"?'<span class="today">오늘</span>':"");
+const col=(a,b)=>`<div class="card">${rg(a,b).map(h=>row(D,h,3,nx,nw,false)).join("")}</div>`;
+if(view==="wd"){
+$("tt").innerHTML=`<div class="lb"><b>출근 시간대</b><span>06:30~08:30 · 7~10분 간격</span></div><div class="card hero">${[6,7,8].map(h=>row(D,h,5,nx,nw,true)).join("")}</div><div class="lb"><b>낮 · 저녁</b><span>20~40분 간격</span></div><div class="two">${col(9,15)}${col(16,22)}</div>`;
+$("ft").innerHTML='<div><span>첫차</span><b>06:00</b></div><div class="k"><span>06:30~08:30</span><b>9대 운행</b></div><div><span>08:30 이후</span><b>3대 운행</b></div><div><span>막차</span><b>22:00</b></div>';
+}else{
+$("tt").innerHTML=`<div class="lb"><b>주말 · 공휴일</b><span>20~40분 간격 · 대부분 25~30분</span></div><div class="two">${col(6,14)}${col(15,22)}</div>`;
+$("ft").innerHTML='<div><span>첫차</span><b>06:00</b></div><div class="k"><span>배차 간격(분)</span><b>20~40</b></div><div><span>하루 운행</span><b>36회</b></div><div><span>막차</span><b>22:00</b></div>';
+}}
+$("bw").addEventListener("click",()=>{manual=true;view="wd";draw()});
+$("be").addEventListener("click",()=>{manual=true;view="we";draw()});
+draw();setInterval(draw,15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){manual=false;draw()}});
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
